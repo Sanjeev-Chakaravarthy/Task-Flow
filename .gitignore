@@ -1,0 +1,80 @@
+# ============================================
+# TaskFlow — .gitignore
+# ============================================
+
+# ── Dependencies ────────────────────────────
+node_modules/
+jspm_packages/
+bower_components/
+
+# ── Environment Variables ───────────────────
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+.env*.local
+
+# ── Build Outputs ───────────────────────────
+dist/
+build/
+out/
+.next/
+.nuxt/
+
+# ── Logs ────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Test & Coverage ─────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+jest-results/
+
+# ── OS Files ────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── IDE & Editors ───────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ── Package Archives ────────────────────────
+*.tgz
+*.tar.gz
+*.zip
+
+# ── Runtime & Cache ─────────────────────────
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.pid
+*.seed
+*.pid.lock
+pids/
+
+# ── Docker ──────────────────────────────────
+docker-compose.override.yml
+
+# ── Misc ────────────────────────────────────
+.env.sentry-build-plugin
+.turbo/
+*.bak
+*.tmp
