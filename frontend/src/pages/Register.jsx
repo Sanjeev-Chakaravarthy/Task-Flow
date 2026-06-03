@@ -96,7 +96,10 @@ const Register = () => {
     const defaultApiUrl = isProd 
       ? 'https://task-flow-gqpb.onrender.com/api/v1' 
       : 'http://localhost:5001/api/v1';
-    const apiBaseUrl = import.meta.env.VITE_API_URL || defaultApiUrl;
+    let apiBaseUrl = import.meta.env.VITE_API_URL || defaultApiUrl;
+    if (isProd && (apiBaseUrl.includes('localhost') || apiBaseUrl.includes('127.0.0.1'))) {
+      apiBaseUrl = 'https://task-flow-gqpb.onrender.com/api/v1';
+    }
     window.location.href = `${apiBaseUrl}/auth/google`;
   };
 
