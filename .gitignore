@@ -8,12 +8,6 @@ jspm_packages/
 bower_components/
 
 # ── Environment Variables ───────────────────
-.env
-.env.local
-.env.development
-.env.test
-.env.production
-.env.staging
 .env*.local
 
 # ── Build Outputs ───────────────────────────
@@ -45,7 +39,6 @@ ehthumbs.db
 Desktop.ini
 
 # ── IDE & Editors ───────────────────────────
-.vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea/
@@ -78,3 +71,4 @@ docker-compose.override.yml
 .turbo/
 *.bak
 *.tmp
+config.bat
