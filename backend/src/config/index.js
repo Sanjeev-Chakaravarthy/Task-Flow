@@ -5,6 +5,12 @@
  * process.env directly, ensuring a single source of truth.
  */
 
+const isProd = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+let corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+if (isProd && (corsOrigin.includes('localhost') || corsOrigin.includes('127.0.0.1'))) {
+  corsOrigin = 'https://task-flow-zeta-five.vercel.app';
+}
+
 const config = {
   /** @type {number} Server listening port */
   port: parseInt(process.env.PORT, 10) || 5000,
@@ -33,7 +39,7 @@ const config = {
   /** CORS configuration */
   cors: {
     /** @type {string} Allowed origin(s) */
-    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin: corsOrigin,
   },
 
   /** Rate-limiting configuration */

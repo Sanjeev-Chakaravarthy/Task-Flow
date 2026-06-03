@@ -7,12 +7,18 @@ const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const User = require('../models/User.model');
 
+const isProd = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+let callbackURL = process.env.GOOGLE_CALLBACK_URL || '/api/v1/auth/google/callback';
+if (isProd && (callbackURL.includes('localhost') || callbackURL.includes('127.0.0.1'))) {
+  callbackURL = 'https://task-flow-gqpb.onrender.com/api/v1/auth/google/callback';
+}
+
 passport.use(
   new GoogleStrategy(
     {
       clientID: process.env.GOOGLE_CLIENT_ID || 'mock-google-client-id',
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || 'mock-google-client-secret',
-      callbackURL: process.env.GOOGLE_CALLBACK_URL || '/api/v1/auth/google/callback',
+      callbackURL,
       proxy: true,
     },
     async (accessToken, refreshToken, profile, done) => {
