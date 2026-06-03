@@ -14,13 +14,18 @@ const asyncHandler = require('../utils/asyncHandler');
  * Express middleware – requires a valid Bearer JWT on every request it protects.
  */
 const authenticate = asyncHandler(async (req, _res, next) => {
-  /* 1. Extract token from header */
+  /* 1. Extract token from header or cookies */
+  let token;
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    throw new UnauthorizedError('Access token is missing or malformed');
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    token = authHeader.split(' ')[1];
+  } else if (req.cookies && req.cookies.accessToken) {
+    token = req.cookies.accessToken;
   }
 
-  const token = authHeader.split(' ')[1];
+  if (!token) {
+    throw new UnauthorizedError('Access token is missing or malformed');
+  }
 
   /* 2. Verify token */
   let decoded;

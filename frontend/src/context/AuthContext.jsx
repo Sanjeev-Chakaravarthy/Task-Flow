@@ -28,7 +28,22 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const init = async () => {
-      const storedToken = localStorage.getItem('token');
+      // Check query parameters for Google OAuth redirect tokens
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = params.get('token');
+      const urlRefreshToken = params.get('refreshToken');
+
+      if (urlToken) {
+        localStorage.setItem('token', urlToken);
+        setToken(urlToken);
+        if (urlRefreshToken) {
+          localStorage.setItem('refreshToken', urlRefreshToken);
+        }
+        // Scrub sensitive tokens from the address bar history
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      const storedToken = localStorage.getItem('token') || urlToken;
       if (storedToken) {
         setToken(storedToken);
         await fetchProfile();

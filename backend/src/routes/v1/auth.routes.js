@@ -12,10 +12,12 @@ const {
   loginValidator,
   refreshTokenValidator,
 } = require('../../validators/auth.validator');
+const passport = require('passport');
 const {
   register,
   login,
   google,
+  googleCallback,
   refreshToken,
   logout,
   getProfile,
@@ -213,6 +215,14 @@ router.post('/login', authLimiter, loginValidator, validate, login);
 router.post('/refresh-token', refreshTokenValidator, validate, refreshToken);
 router.post('/refresh', refreshTokenValidator, validate, refreshToken);
 router.post('/google', google);
+
+// Passport Google OAuth redirection routes
+router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
+router.get(
+  '/google/callback',
+  passport.authenticate('google', { session: false, failureRedirect: '/login' }),
+  googleCallback
+);
 
 /**
  * @swagger

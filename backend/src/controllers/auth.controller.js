@@ -2,6 +2,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const ApiResponse = require('../utils/ApiResponse');
 const authService = require('../services/auth.service');
 const AuditLog = require('../models/AuditLog.model');
+const config = require('../config');
 
 // Helper to set secure cookies
 const setTokenCookies = (res, result) => {
@@ -10,14 +11,14 @@ const setTokenCookies = (res, result) => {
   res.cookie('accessToken', result.accessToken, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: 'lax',
+    sameSite: isProduction ? 'none' : 'lax',
     maxAge: 15 * 60 * 1000, // 15 mins
   });
 
   res.cookie('refreshToken', result.refreshToken, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: 'lax',
+    sameSite: isProduction ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   });
 };
@@ -25,8 +26,8 @@ const setTokenCookies = (res, result) => {
 // Helper to clear cookies
 const clearTokenCookies = (res) => {
   const isProduction = process.env.NODE_ENV === 'production';
-  res.clearCookie('accessToken', { httpOnly: true, secure: isProduction, sameSite: 'lax' });
-  res.clearCookie('refreshToken', { httpOnly: true, secure: isProduction, sameSite: 'lax' });
+  res.clearCookie('accessToken', { httpOnly: true, secure: isProduction, sameSite: isProduction ? 'none' : 'lax' });
+  res.clearCookie('refreshToken', { httpOnly: true, secure: isProduction, sameSite: isProduction ? 'none' : 'lax' });
 };
 
 /**
@@ -95,6 +96,45 @@ const google = asyncHandler(async (req, res) => {
   }).catch(() => {});
 
   return ApiResponse.success(res, result, 'Google login successful');
+});
+
+/**
+ * @desc    Google OAuth callback (Passport)
+ * @route   GET /api/v1/auth/google/callback
+ * @access  Public
+ */
+const googleCallback = asyncHandler(async (req, res) => {
+  const user = req.user;
+  
+  if (!user) {
+    return res.redirect(`${config.cors.origin}/login?error=Google auth failed`);
+  }
+
+  // Generate tokens
+  const accessToken = authService.generateAccessToken(user);
+  const refreshToken = await authService.generateRefreshToken(user);
+
+  const result = {
+    user,
+    accessToken,
+    refreshToken,
+  };
+
+  // Set HTTP-only cookies
+  setTokenCookies(res, result);
+
+  // Write audit log
+  await AuditLog.create({
+    action: 'LOGIN',
+    entity: 'User',
+    entityId: user._id,
+    performedBy: user._id,
+    ipAddress: req.ip,
+    userAgent: req.get('User-Agent'),
+  }).catch(() => {});
+
+  // Redirect to frontend dashboard with tokens in query params
+  return res.redirect(`${config.cors.origin}/dashboard?token=${accessToken}&refreshToken=${refreshToken}`);
 });
 
 /**
@@ -180,6 +220,7 @@ module.exports = {
   register,
   login,
   google,
+  googleCallback,
   refreshToken,
   logout,
   getProfile,

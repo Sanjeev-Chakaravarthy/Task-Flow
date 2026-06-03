@@ -26,6 +26,9 @@ require('./config/passport');
 
 const app = express();
 
+// Trust proxy for secure cookies and correct HTTPS redirect resolution on cloud deployments
+app.set('trust proxy', 1);
+
 /* ── Telemetry metrics ─────────────────────────────────────────────── */
 app.use(metricsMiddleware);
 
@@ -41,7 +44,7 @@ app.use(
     origin: config.cors.origin,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin'],
   }),
 );
 
