@@ -82,7 +82,11 @@ const Login = () => {
 
   const handleGoogleRedirect = () => {
     setGoogleLoading(true);
-    const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001/api/v1';
+    const isProd = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+    const defaultApiUrl = isProd 
+      ? 'https://task-flow-gqpb.onrender.com/api/v1' 
+      : 'http://localhost:5001/api/v1';
+    const apiBaseUrl = import.meta.env.VITE_API_URL || defaultApiUrl;
     window.location.href = `${apiBaseUrl}/auth/google`;
   };
 

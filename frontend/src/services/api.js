@@ -1,7 +1,13 @@
 import axios from 'axios';
 
+const isProd = typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
+const defaultApiUrl = isProd 
+  ? 'https://task-flow-gqpb.onrender.com/api/v1' 
+  : 'http://localhost:5001/api/v1';
+const apiBaseUrl = import.meta.env.VITE_API_URL || defaultApiUrl;
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api/v1',
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -67,7 +73,7 @@ api.interceptors.response.use(
         }
 
         const { data: serverResponse } = await axios.post(
-          `${import.meta.env.VITE_API_URL || '/api/v1'}/auth/refresh-token`,
+          `${apiBaseUrl}/auth/refresh-token`,
           { refreshToken },
           { withCredentials: true }
         );
