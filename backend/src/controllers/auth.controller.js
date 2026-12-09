@@ -133,8 +133,8 @@ const googleCallback = asyncHandler(async (req, res) => {
     userAgent: req.get('User-Agent'),
   }).catch(() => {});
 
-  // Redirect to frontend dashboard with tokens in query params
-  return res.redirect(`${config.cors.origin}/dashboard?token=${accessToken}&refreshToken=${refreshToken}`);
+  // Put tokens in the URL fragment so browsers and servers do not send them in HTTP requests.
+  return res.redirect(`${config.cors.origin}/dashboard#token=${encodeURIComponent(accessToken)}&refreshToken=${encodeURIComponent(refreshToken)}`);
 });
 
 /**
