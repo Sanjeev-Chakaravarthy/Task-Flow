@@ -24,10 +24,10 @@ const config = {
   /** JWT configuration */
   jwt: {
     /** @type {string} Secret for signing access tokens */
-    accessSecret: process.env.JWT_ACCESS_SECRET || 'default-access-secret-change-me',
+    accessSecret: process.env.JWT_ACCESS_SECRET,
 
     /** @type {string} Secret for signing refresh tokens */
-    refreshSecret: process.env.JWT_REFRESH_SECRET || 'default-refresh-secret-change-me',
+    refreshSecret: process.env.JWT_REFRESH_SECRET,
 
     /** @type {string} Access token lifetime */
     accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '15m',
