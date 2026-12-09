@@ -11,8 +11,8 @@ if (isProd && (corsOrigin.includes('localhost') || corsOrigin.includes('127.0.0.
   corsOrigin = 'https://task-flow-zeta-five.vercel.app';
 }
 
-if (isProd && (!process.env.JWT_ACCESS_SECRET || !process.env.JWT_REFRESH_SECRET)) {
-  throw new Error('JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be configured in production');
+if (!process.env.JWT_ACCESS_SECRET || !process.env.JWT_REFRESH_SECRET) {
+  throw new Error('JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be configured');
 }
 
 const config = {
@@ -28,10 +28,10 @@ const config = {
   /** JWT configuration */
   jwt: {
     /** @type {string} Secret for signing access tokens */
-    accessSecret: process.env.JWT_ACCESS_SECRET || 'default-access-secret-change-me',
+    accessSecret: process.env.JWT_ACCESS_SECRET,
 
     /** @type {string} Secret for signing refresh tokens */
-    refreshSecret: process.env.JWT_REFRESH_SECRET || 'default-refresh-secret-change-me',
+    refreshSecret: process.env.JWT_REFRESH_SECRET,
 
     /** @type {string} Access token lifetime */
     accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '15m',
