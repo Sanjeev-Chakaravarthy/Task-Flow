@@ -470,7 +470,7 @@ graph LR
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-  await mongoose.connect(process.env.MONGO_URI, {
+  await mongoose.connect(process.env.MONGODB_URI, {
     replicaSet: 'taskflow-rs',
     readPreference: 'secondaryPreferred', // Read from secondaries when possible
     w: 'majority',                         // Write concern: majority acknowledgment
@@ -924,7 +924,7 @@ jobs:
       - run: cd backend && npm ci
       - run: cd backend && npm test -- --coverage
         env:
-          MONGO_URI: mongodb://localhost:27017/taskflow_test
+          MONGODB_URI: mongodb://localhost:27017/taskflow_test
           JWT_SECRET: test-secret-key-ci
           JWT_REFRESH_SECRET: test-refresh-secret-key-ci
           NODE_ENV: test
@@ -1095,7 +1095,7 @@ async function getSecrets() {
   return {
     jwtSecret: data.data.JWT_SECRET,
     jwtRefreshSecret: data.data.JWT_REFRESH_SECRET,
-    mongoUri: data.data.MONGO_URI,
+    mongoUri: data.data.MONGODB_URI,
     redisUrl: data.data.REDIS_URL,
   };
 }
