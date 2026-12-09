@@ -28,8 +28,9 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const init = async () => {
-      // Check query parameters for Google OAuth redirect tokens
-      const params = new URLSearchParams(window.location.search);
+      // Read OAuth tokens from the URL fragment; fragments are not sent in HTTP requests.
+      const fragment = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : '';
+      const params = new URLSearchParams(fragment || window.location.search);
       const urlToken = params.get('token');
       const urlRefreshToken = params.get('refreshToken');
 
@@ -39,8 +40,12 @@ export function AuthProvider({ children }) {
         if (urlRefreshToken) {
           localStorage.setItem('refreshToken', urlRefreshToken);
         }
-        // Scrub sensitive tokens from the address bar history
-        window.history.replaceState({}, document.title, window.location.pathname);
+        // Scrub OAuth tokens from both query and fragment history.
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('token');
+        cleanUrl.searchParams.delete('refreshToken');
+        cleanUrl.hash = '';
+        window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.search);
       }
 
       const storedToken = localStorage.getItem('token') || urlToken;
