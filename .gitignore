@@ -72,3 +72,9 @@ docker-compose.override.yml
 *.bak
 *.tmp
 config.bat
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
