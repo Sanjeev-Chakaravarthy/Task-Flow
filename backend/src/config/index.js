@@ -11,6 +11,10 @@ if (isProd && (corsOrigin.includes('localhost') || corsOrigin.includes('127.0.0.
   corsOrigin = 'https://task-flow-zeta-five.vercel.app';
 }
 
+if (isProd && (!process.env.JWT_ACCESS_SECRET || !process.env.JWT_REFRESH_SECRET)) {
+  throw new Error('JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be configured in production');
+}
+
 const config = {
   /** @type {number} Server listening port */
   port: parseInt(process.env.PORT, 10) || 5000,
