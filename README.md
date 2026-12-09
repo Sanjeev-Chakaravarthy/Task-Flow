@@ -544,7 +544,7 @@ curl -X GET "http://localhost:5000/api/v1/tasks?status=pending&priority=high&sea
 
 3. **Add environment variables** in the Render dashboard:
    - `NODE_ENV` = `production`
-   - `MONGO_URI` = your MongoDB Atlas connection string
+   - `MONGODB_URI` = your MongoDB Atlas connection string
    - `JWT_SECRET` = a strong random secret (64+ characters)
    - `JWT_REFRESH_SECRET` = a different strong random secret
    - `CORS_ORIGIN` = your Vercel frontend URL
