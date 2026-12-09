@@ -333,7 +333,7 @@ Create a `.env` file in the `backend/` directory with the following variables:
 |---|---|---|
 | `PORT` | Port the server listens on | `5000` |
 | `NODE_ENV` | Application environment (`development`, `production`, `test`) | `development` |
-| `MONGO_URI` | MongoDB connection string | `mongodb://localhost:27017/taskflow` |
+| `MONGODB_URI` | MongoDB connection string | `mongodb://localhost:27017/taskflow` |
 | `JWT_SECRET` | Secret key for signing JWT access tokens | *(required — no default)* |
 | `JWT_EXPIRE` | Access token expiration duration | `15m` |
 | `JWT_REFRESH_SECRET` | Secret key for signing refresh tokens | *(required — no default)* |
